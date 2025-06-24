@@ -34,6 +34,10 @@ $(call inherit-product, vendor/aospa/target/product/version.mk)
 $(call inherit-product-if-exists, vendor/aospa-priv/target/product/aospa-priv-target.mk)
 
 ifeq ($(TARGET_DISABLES_GMS), true)
+# Contextual Search
+PRODUCT_COPY_FILES += \
+    vendor/aospa/target/config/contextual_search.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/contextual_search.xml
+
 # Vanilla apps
 PRODUCT_PACKAGES += \
     Contacts \
