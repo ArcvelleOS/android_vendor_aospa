@@ -56,6 +56,9 @@ PRODUCT_COPY_FILES += \
     vendor/aospa/target/config/apns-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
 endif
 
+# AptxALS
+PRODUCT_PACKAGES += aptxals
+
 # Audio
 ifeq ($(TARGET_DISABLES_GMS), true)
 # Include AOSP audio files
