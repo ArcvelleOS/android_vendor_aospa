@@ -39,3 +39,6 @@ get_prop(system_server, penguin_luminous_prop)
 
 # Obscura
 add_service(system_server, obscura_service);
+
+# A2DP software sharing
+get_prop(system_server, bluetooth_a2dp_offload_prop)

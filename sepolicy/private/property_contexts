@@ -1,6 +1,9 @@
 # Tethering
 persist.device_config.tethering.        u:object_r:device_config_tethering_prop:s0
 
+# A2DP software sharing
+bluetooth.a2dp.software_sharing          u:object_r:bluetooth_a2dp_offload_prop:s0 exact bool
+
 persist.sys.penguin.luminous            u:object_r:penguin_luminous_prop:s0 exact int
 
 # MiThermal
