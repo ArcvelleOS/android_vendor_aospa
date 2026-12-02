@@ -61,6 +61,7 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     protected SeekBar mSeekBar;
 
     protected boolean mTrackingTouch = false;
+    protected boolean mUserChange = false;
     protected int mTrackingValue;
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -212,6 +213,11 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
 
     @Override
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        // Only user driven changes may be stored. The setProgress() calls made while binding a
+        // (possibly recycled) SeekBar must never write into the preference.
+        if (!fromUser && !mUserChange) {
+            return;
+        }
         int newValue = getLimitedValue(mMinValue + (progress * mInterval));
         if (mTrackingTouch && !mContinuousUpdates) {
             mTrackingValue = newValue;
@@ -241,7 +247,7 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     public void onStopTrackingTouch(SeekBar seekBar) {
         mTrackingTouch = false;
         if (!mContinuousUpdates)
-            onProgressChanged(mSeekBar, getSeekValue(mTrackingValue), false);
+            onProgressChanged(mSeekBar, getSeekValue(mTrackingValue), true);
         notifyChanged();
     }
 
@@ -327,9 +333,14 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     public void setValue(int newValue, boolean update) {
         newValue = getLimitedValue(newValue);
         if (mValue != newValue) {
-            if (update)
-                mSeekBar.setProgress(getSeekValue(newValue));
-            else
+            if (update) {
+                mUserChange = true;
+                try {
+                    mSeekBar.setProgress(getSeekValue(newValue));
+                } finally {
+                    mUserChange = false;
+                }
+            } else
                 mValue = newValue;
         }
     }
