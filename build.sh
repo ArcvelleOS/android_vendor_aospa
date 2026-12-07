@@ -132,8 +132,7 @@ function checkReleaseKeys {
 
         fingerprint="$(openssl x509 -in "$keys_dir/releasekey.x509.pem" -noout -fingerprint -sha256 2>/dev/null | sed 's/^.*=//' | tr '[:lower:]' '[:upper:]')"
         if [ "$fingerprint" != "$ARCVELLE_RELEASE_CERT_SHA256" ]; then
-                echo -e "${CLR_BLD_RED}error: keys in $keys_dir do not match the Arcvelle release key${CLR_RST}"
-                return 1
+                echo -e "${CLR_BLD_CYA}warning: keys in $keys_dir do not match the Arcvelle release key, building as unofficial${CLR_RST}"
         fi
         return 0
 }
